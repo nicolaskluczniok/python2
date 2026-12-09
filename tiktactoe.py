@@ -6,61 +6,96 @@ window.title("tiktactoe")
 window.geometry("500x500")
 window.configure(bg="white")
 
+
+i = 0
+
 def b1():
+    global i
     if select1.cget("text") == "":
         select1.configure(text = "X")
-        ai()
-        
-def b2():
-    if select2.cget("text") == "":
-        select2.configure(text = "X")
-        ai()
-    
-def b3():
-    if select3.cget("text") == "":
-        select3.configure(text = "X")
-        ai()
-        
-def b4():
-    if select4.cget("text") == "":
-        select4.configure(text = "X")
-        ai()
-        
-def b5():
-    if select5.cget("text") == "":
-        select5.configure(text = "X")
+        i += 1
         ai()
 
+        
+def b2():
+    global i
+    if select2.cget("text") == "":
+        select2.configure(text = "X")
+        i += 1
+        ai()
+
+    
+def b3():
+    global i
+    if select3.cget("text") == "":
+        select3.configure(text = "X")
+        i += 1
+        ai()
+        
+        
+def b4():
+    global i
+    if select4.cget("text") == "":
+        select4.configure(text = "X")
+        i += 1
+        ai()
+
+        
+def b5():
+    global i
+    if select5.cget("text") == "":
+        select5.configure(text = "X")
+        i += 1
+        ai()
+
+
 def b6():
+    global i
     if select6.cget("text") == "":
         select6.configure(text = "X")
+        i += 1
         ai()
+
     
 def b7():
+    global i
     if select7.cget("text") == "":
         select7.configure(text = "X")
+        i += 1
         ai()
+
     
     
 def b8():
+    global i
     if select8.cget("text") == "":
         select8.configure(text = "X")
+        i += 1
         ai()
+
         
 def b9():
+    global i
     if select9.cget("text") == "":
         select9.configure(text = "X")
+        i += 1
         ai()
-    
 
-       
     
 def ai():
-    aichoice = random.choice(p)
-    while aichoice.cget("text") != "":
+    global i
+    if i < 9:  
         aichoice = random.choice(p)
-    aichoice.configure(text = "O")
+        while aichoice.cget("text") != "":
+            aichoice = random.choice(p)
+        aichoice.configure(text = "O")
+        i += 1
+
+def winner():
+    if select1.cget("text")==select2.cget("text")==select3.cget("text")!="":
+        print(select1.cget("text")+" wins")
     
+
 
 select1 = Button(window,text="",width=15,height=7 , command = b1)
 select1.grid(row=0,column=0)
